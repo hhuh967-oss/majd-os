@@ -1,63 +1,395 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MAJD OS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>DEX OS</title>
 <style>
-:root{--bg:#08090b;--panel:#111318;--panel2:#191d24;--line:#303640;--silver:#dce1e9;--muted:#8d96a4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#343b47 0,#171a20 36%,#090a0d 75%);color:#f3f5f8;font-family:Arial,Tahoma,sans-serif}
-button,a{font:inherit}button{color:inherit;cursor:pointer}.wrap{max-width:1450px;margin:auto;padding:28px 4vw 36px}
-header{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
-.brand{display:flex;align-items:center;gap:12px}.logo{height:42px;width:42px;border-radius:12px;border:1px solid #d5dbe5;display:grid;place-items:center;font-size:22px;font-weight:700;background:linear-gradient(145deg,#454c58,#101216);box-shadow:0 6px 24px #0008}
-.brand b{letter-spacing:4px;font-size:19px}.brand small{display:block;color:#9da6b4;font-size:9px;letter-spacing:2px;margin-top:4px}
-.headright{display:flex;align-items:center;gap:18px;color:#aeb6c2;font-size:12px}.live{width:7px;height:7px;border-radius:50%;background:#dce2eb;display:inline-block;margin-left:7px;box-shadow:0 0 10px #fff}
-.hero{padding:42px 0 24px;display:flex;justify-content:space-between;align-items:end}.tag{font-size:10px;letter-spacing:3px;color:#aab2bf}.hero h1{font-size:clamp(34px,5.5vw,62px);margin:10px 0 7px;letter-spacing:-2px}.hero p{margin:0;color:#9ea7b4;font-size:13px}.clock{text-align:left;font-size:26px;font-variant-numeric:tabular-nums}.clock small{display:block;font-size:11px;color:#929ba9;margin-top:6px}
-.bar{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}.bar h2{font-size:13px;letter-spacing:1.5px;margin:0}.bar span{font-size:11px;color:#7f8998}
-.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.app{border:1px solid #343a45;border-radius:16px;min-height:132px;padding:17px;background:linear-gradient(145deg,#20252e,#111318 75%);display:flex;flex-direction:column;justify-content:space-between;text-align:right;transition:.18s;position:relative;overflow:hidden}
-.app:before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;border:1px solid #ffffff0b;left:-52px;bottom:-75px}
-.app:hover,.app:focus-visible{outline:none;border-color:#e0e5ed;transform:translateY(-3px);box-shadow:0 12px 30px #0008}
-.appTop{display:flex;justify-content:space-between;align-items:center}.appIcon{width:43px;height:43px;border-radius:12px;background:#e8ebf0;display:grid;place-items:center;overflow:hidden}.appIcon img{width:27px;height:27px;object-fit:contain}.appIcon .fallback{color:#151922;font-size:22px;font-weight:bold}
-.appName{font-weight:700;font-size:15px}.appDesc{display:block;color:#929ba8;font-size:11px;margin-top:5px}
-.appArrow{color:#8993a2;font-size:16px}
-.panels{display:grid;grid-template-columns:1.2fr 1fr;gap:13px}.panel{border:1px solid #303640;border-radius:16px;background:#111318dd;padding:19px}.panel h3{margin:0 0 10px;font-size:14px}.panel p{margin:0;color:#9ba4b1;font-size:12px;line-height:1.9}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid #525b69;border-radius:9px;background:linear-gradient(135deg,#343b46,#1a1e25);padding:10px 14px;font-size:12px}.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-footer{text-align:center;color:#697382;font-size:9px;letter-spacing:2px;margin-top:30px}
-#appDialog{display:none;position:fixed;inset:0;background:#050609f2;z-index:5;padding:clamp(14px,4vw,48px);align-items:center;justify-content:center}
-#appDialog.show{display:flex}.dialog{width:min(720px,100%);border:1px solid #59616e;border-radius:20px;background:linear-gradient(145deg,#222832,#0e1014);padding:25px;box-shadow:0 25px 90px #000b}
-.dialogHead{display:flex;align-items:center;justify-content:space-between;gap:15px}.dialogHead h2{margin:0;font-size:23px}.close{width:42px;height:42px;border-radius:12px;border:1px solid #737d8c;background:#303742;font-size:23px}.dialog p{color:#aab2bf;font-size:13px;line-height:1.9}.dialogActions{display:flex;gap:10px;flex-wrap:wrap}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);opacity:0;background:#e5e9ef;color:#111;padding:12px 17px;border-radius:10px;font-size:12px;transition:.2s;z-index:10;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:850px){.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.hero{align-items:flex-start;gap:20px;flex-direction:column}.clock{text-align:right}}
-@media(max-width:460px){.wrap{padding:17px 14px}.apps{gap:9px}.app{min-height:115px;padding:13px}.headright{font-size:10px}.brand b{font-size:16px}}
-</style></head>
-<body><main class="wrap">
-<header><div class="brand"><div class="logo">M</div><div><b>MAJD OS</b><small>PERSONAL GAMING SPACE</small></div></div><div class="headright"><span><i class="live"></i>SYSTEM READY</span><span id="dayShort">PS5 EDITION</span></div></header>
-<section class="hero"><div><div class="tag">BLACK / SILVER INTERFACE</div><h1>مساحتك، بطريقتك.</h1><p>كل مواقعك المفضلة في مكان واحد.</p></div><div class="clock"><span id="time">--:--</span><small id="date">...</small></div></section>
-<div class="bar"><h2>التطبيقات</h2><span>اختر تطبيقاً لعرض خياراته</span></div>
-<section class="apps" id="apps"></section>
-<div class="bar"><h2>مساحة اللعب</h2><span>أدوات سريعة</span></div>
-<section class="panels">
-<div class="panel"><h3>الأصدقاء والبث</h3><p>استخدم Share Screen من Game Base في PS5 لمشاهدة بث الأصدقاء. MAJD OS لا يتحكم بميزات النظام ولا يستقبل بث الشاشة من تلقاء نفسه.</p><div class="btns"><button class="btn" onclick="showToast('افتح Game Base في PS5 لإدارة Share Screen.')">معلومات مشاركة الشاشة</button></div></div>
-<div class="panel"><h3>ملاحظات النظام</h3><p>واجهة ويب مستقلة وخفيفة، صُممت للشاشة الكبيرة والتحكم باليد. فتح المواقع يعتمد على دعم متصفح PS5.</p><div class="btns"><button class="btn" onclick="showToast('MAJD OS — Black & Silver')">حول MAJD OS</button></div></div>
-</section><footer>MAJD OS · DESIGNED FOR THE BIG SCREEN</footer></main>
-<div id="appDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><div class="dialogHead"><h2 id="dialogTitle">التطبيق</h2><button class="close" aria-label="إغلاق" onclick="closeDialog()">×</button></div><p id="dialogDesc"></p><div class="dialogActions"><button class="btn" id="launchBtn">فتح الموقع</button><button class="btn" onclick="closeDialog()">رجوع إلى MAJD OS</button></div></div></div><div id="toast"></div>
+:root {
+  --bg: #05070b;
+  --panel: rgba(13, 18, 28, 0.85);
+  --panel-solid: #0d121c;
+  --card: linear-gradient(145deg, #121a2a, #0a0e17 80%);
+  --line: #1f2d47;
+  --neon: #00d4ff;
+  --neon-soft: rgba(0, 212, 255, 0.16);
+  --neon-glow: 0 0 18px rgba(0, 212, 255, 0.45);
+  --text: #eef4ff;
+  --muted: #8b9bb8;
+  --ok: #00ff9d;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--bg); color: var(--text); font-family: Tahoma, Arial, sans-serif; }
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%, #0d2b4d 0%, #070d18 40%, #05070b 80%);
+  overflow-x: hidden;
+}
+button, a, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding: 24px 4vw 40px; }
+
+/* Header */
+header {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.18); padding-bottom: 14px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 46px; height: 46px; border-radius: 14px;
+  border: 1.5px solid var(--neon);
+  display: grid; place-items: center;
+  font-size: 22px; font-weight: 900; color: var(--neon);
+  background: linear-gradient(145deg, #0b2239, #060a12);
+  box-shadow: var(--neon-glow);
+}
+.brand b { letter-spacing: 5px; font-size: 22px; display: block; line-height: 1.1; }
+.brand small { display: block; color: var(--neon); font-size: 9px; letter-spacing: 2.5px; margin-top: 3px; opacity: 0.9; }
+
+.headright { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 12px; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  color: var(--text); font-size: 11px; letter-spacing: 1px;
+}
+.live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ok); box-shadow: 0 0 10px var(--ok);
+  display: inline-block;
+}
+.live.off { background: #ff4757; box-shadow: 0 0 10px #ff4757; }
+
+/* Hero */
+.hero {
+  padding: 36px 0 22px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+}
+.tag {
+  display: inline-block; font-size: 10px; letter-spacing: 3px; color: var(--neon);
+  border: 1px solid rgba(0, 212, 255, 0.35); padding: 4px 10px; border-radius: 6px;
+  background: rgba(0, 212, 255, 0.06);
+}
+.hero h1 { font-size: clamp(32px, 5vw, 56px); margin: 12px 0 8px; letter-spacing: -1px; }
+.hero p { margin: 0; color: var(--muted); font-size: 14px; }
+.clock {
+  text-align: left; padding: 14px 20px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line);
+  min-width: 210px;
+}
+.clock span { font-size: 32px; font-weight: 700; color: var(--neon); font-variant-numeric: tabular-nums; display: block; line-height: 1; }
+.clock small { display: block; font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+/* Search Bar */
+.search-wrap {
+  margin: 10px 0 26px; display: flex; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 8px; border-radius: 16px;
+}
+.search-wrap:focus-within { border-color: var(--neon); box-shadow: var(--neon-glow); }
+.search-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  padding: 10px 14px; font-size: 14px; color: var(--text);
+}
+.search-input::placeholder { color: #5f708f; }
+.search-btn {
+  background: var(--neon); color: #04101c; font-weight: 700;
+  padding: 10px 22px; border-radius: 11px; font-size: 13px;
+  transition: transform 0.15s;
+}
+.search-btn:hover, .search-btn:focus-visible { outline: none; transform: scale(1.03); box-shadow: var(--neon-glow); }
+
+/* Section Bars */
+.bar { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 14px; }
+.bar h2 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 8px; }
+.bar h2::before { content: ""; width: 4px; height: 16px; border-radius: 4px; background: var(--neon); box-shadow: 0 0 8px var(--neon); display: inline-block; }
+.bar span { font-size: 11px; color: var(--muted); }
+
+/* Apps Grid */
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.app {
+  border: 1px solid var(--line); border-radius: 18px; min-height: 138px; padding: 18px;
+  background: var(--card); display: flex; flex-direction: column; justify-content: space-between;
+  text-align: right; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  position: relative; overflow: hidden;
+}
+.app::after {
+  content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+  left: -40px; bottom: -50px; pointer-events: none;
+}
+.app:hover, .app:focus-visible {
+  outline: none; border-color: var(--neon); transform: translateY(-4px);
+  box-shadow: var(--neon-glow), 0 14px 30px rgba(0,0,0,0.6);
+}
+.appTop { display: flex; justify-content: space-between; align-items: center; }
+.appIcon {
+  width: 46px; height: 46px; border-radius: 13px;
+  background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3);
+  display: grid; place-items: center; color: var(--neon);
+}
+.appIcon svg { width: 24px; height: 24px; fill: currentColor; }
+.appArrow { color: #4c6285; font-size: 18px; transition: 0.15s; }
+.app:hover .appArrow, .app:focus-visible .appArrow { color: var(--neon); transform: translate(-2px, -2px); }
+.appName { font-weight: 700; font-size: 16px; display: block; margin-top: 12px; }
+.appDesc { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+/* Panels */
+.panels { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+.panel {
+  border: 1px solid var(--line); border-radius: 18px;
+  background: var(--panel); padding: 20px;
+}
+.panel h3 { margin: 0 0 10px; font-size: 15px; color: var(--text); }
+.panel p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.85; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn {
+  border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 10px;
+  background: rgba(0, 212, 255, 0.08); padding: 10px 16px; font-size: 12.5px;
+  transition: 0.15s;
+}
+.btn.primary { background: var(--neon); color: #04101c; font-weight: 700; border-color: var(--neon); }
+.btn:hover, .btn:focus-visible { outline: none; border-color: var(--neon); box-shadow: var(--neon-glow); transform: translateY(-1px); }
+
+footer {
+  text-align: center; color: #546582; font-size: 10px;
+  letter-spacing: 3px; margin-top: 34px;
+}
+
+/* Dialog */
+#appDialog {
+  display: none; position: fixed; inset: 0; background: rgba(3, 5, 10, 0.88);
+  z-index: 20; padding: clamp(14px, 4vw, 40px); align-items: center; justify-content: center;
+}
+#appDialog.show { display: flex; }
+.dialog {
+  width: min(560px, 100%); border: 1.5px solid var(--neon); border-radius: 22px;
+  background: linear-gradient(155deg, #121c2e, #080c14); padding: 26px;
+  box-shadow: var(--neon-glow), 0 30px 90px #000;
+}
+.dialogHead { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.dialogHead h2 { margin: 0; font-size: 24px; color: var(--neon); }
+.close {
+  width: 42px; height: 42px; border-radius: 12px;
+  border: 1px solid var(--line); background: #162033; font-size: 24px; line-height: 1;
+}
+.close:hover, .close:focus-visible { outline: none; border-color: var(--neon); color: var(--neon); }
+.dialog p { color: var(--muted); font-size: 13.5px; line-height: 1.85; margin: 16px 0 22px; }
+.dialogActions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Toast */
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 16px);
+  opacity: 0; background: var(--neon); color: #04101c; font-weight: 700;
+  padding: 12px 20px; border-radius: 12px; font-size: 12.5px;
+  transition: 0.2s; z-index: 30; pointer-events: none;
+  box-shadow: var(--neon-glow);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 900px) {
+  .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panels { grid-template-columns: 1fr; }
+  .clock { text-align: right; width: 100%; }
+}
+@media (max-width: 480px) {
+  .wrap { padding: 16px 14px 30px; }
+  .apps { gap: 10px; }
+  .app { min-height: 118px; padding: 14px; }
+  .headright .edition { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">D</div>
+      <div>
+        <b>DEX OS</b>
+        <small>NEXT-GEN PS5 HUB</small>
+      </div>
+    </div>
+    <div class="headright">
+      <span class="status-pill"><i class="live" id="netDot"></i><span id="netText">SYSTEM ONLINE</span></span>
+      <span class="edition">PS5 EDITION</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="tag">DARK / NEON BLUE INTERFACE</span>
+      <h1>أهلاً بك في DEX OS.</h1>
+      <p>مركزك السريع للألعاب، البثوث، والمواقع المفضلة بتحكم سلس على الشاشة الكبيرة.</p>
+    </div>
+    <div class="clock">
+      <span id="time">--:--</span>
+      <small id="date">جاري التحميل...</small>
+    </div>
+  </section>
+
+  <form class="search-wrap" id="searchForm" autocomplete="off">
+    <input class="search-input" id="searchInput" type="text" placeholder="ابحث في Google مباشرة من DEX OS...">
+    <button class="search-btn" type="submit">بحث</button>
+  </form>
+
+  <div class="bar">
+    <h2>التطبيقات السريعة</h2>
+    <span>اضغط على أي تطبيق للفتح</span>
+  </div>
+  <section class="apps" id="apps"></section>
+
+  <div class="bar">
+    <h2>مساحة اللعب</h2>
+    <span>أدوات ومعلومات</span>
+  </div>
+  <section class="panels">
+    <div class="panel">
+      <h3>الأصدقاء ومشاركة الشاشة</h3>
+      <p>لمشاهدة بث أصدقائك أو مشاركة لعبك بدقة عالية بدون تأخير، استخدم ميزة <b>Share Screen</b> من <b>Game Base</b> في نظام PS5 مباشرة.</p>
+      <div class="btns">
+        <button class="btn" type="button" onclick="showToast('افتح Game Base من زر PS لإدارة Share Screen')">معلومات البث</button>
+        <button class="btn" type="button" onclick="location.reload()">تحديث الواجهة</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>ملاحظات DEX OS</h3>
+      <p>واجهة خفيفة بدون أي صور خارجية لتفادي الشاشة البيضاء أو التعليق في متصفح PS5. جميع الأيقونات مدمجة وتعمل فوراً.</p>
+      <div class="btns">
+        <button class="btn primary" type="button" onclick="showToast('DEX OS v2.0 — Built for Speed')">حول النظام</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>DEX OS · DESIGNED FOR THE BIG SCREEN</footer>
+</main>
+
+<div id="appDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog">
+    <div class="dialogHead">
+      <h2 id="dialogTitle">التطبيق</h2>
+      <button class="close" type="button" aria-label="إغلاق" onclick="closeDialog()">×</button>
+    </div>
+    <p id="dialogDesc"></p>
+    <div class="dialogActions">
+      <button class="btn primary" type="button" id="launchBtn">فتح الموقع الآن</button>
+      <button class="btn" type="button" onclick="closeDialog()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
 <script>
-const apps=[
-{name:'Google',desc:'بحث وتصفح الإنترنت',url:'https://www.google.com',domain:'google.com',fallback:'G'},
-{name:'YouTube',desc:'فيديوهات ومقاطع',url:'https://www.youtube.com',domain:'youtube.com',fallback:'▶'},
-{name:'Discord',desc:'المجتمعات والمحادثات',url:'https://discord.com/app',domain:'discord.com',fallback:'◉'},
-{name:'Twitch',desc:'البث المباشر',url:'https://www.twitch.tv',domain:'twitch.tv',fallback:'▣'},
-{name:'Kick',desc:'البثوث المباشرة',url:'https://kick.com',domain:'kick.com',fallback:'K'},
-{name:'Reddit',desc:'مجتمعات ونقاشات',url:'https://www.reddit.com',domain:'reddit.com',fallback:'R'},
-{name:'Epic Games',desc:'الألعاب والحساب',url:'https://www.epicgames.com',domain:'epicgames.com',fallback:'E'},
-{name:'PlayStation',desc:'خدمات ودعم PlayStation',url:'https://www.playstation.com',domain:'playstation.com',fallback:'△'},
-{name:'Spotify',desc:'الموسيقى والبودكاست',url:'https://open.spotify.com',domain:'spotify.com',fallback:'♫'}
+const apps = [
+  {
+    name: 'Google', desc: 'بحث وتصفح سريع', url: 'https://www.google.com',
+    icon: '<path d="M12 10.2v3.9h5.5c-.2 1.2-1.5 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-2H12z"/>'
+  },
+  {
+    name: 'YouTube', desc: 'فيديوهات وبثوث', url: 'https://www.youtube.com',
+    icon: '<path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.2 3.2L10 15.2z"/>'
+  },
+  {
+    name: 'Discord', desc: 'المجتمعات والدردشة', url: 'https://discord.com/app',
+    icon: '<path d="M19.5 6.2a16 16 0 0 0-4-1.2l-.5 1a14 14 0 0 0-6 0l-.5-1a16 16 0 0 0-4 1.2C2.2 9.6 1.6 12.9 1.9 16.2a16 16 0 0 0 4.9 2.5l1-1.6a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 10.8 0l.4.3-1.6.8 1 1.6a16 16 0 0 0 4.9-2.5c.4-3.8-.6-7-2.6-10zM8.7 14.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/>'
+  },
+  {
+    name: 'Twitch', desc: 'بثوث الألعاب المباشرة', url: 'https://www.twitch.tv',
+    icon: '<path d="M4 2L2 6v14h5v3h3l3-3h4l5-5V2H4zm16 12l-3 3h-5l-3 3v-3H5V4h15v10zM15 7h2v5h-2V7zm-5 0h2v5h-2V7z"/>'
+  },
+  {
+    name: 'Kick', desc: 'منصة البثوث', url: 'https://kick.com',
+    icon: '<path d="M4 3h6v6h2V6h2V3h6v6h-2v3h-2v0h2v3h2v6h-6v-3h-2v-3h-2v6H4V3z"/>'
+  },
+  {
+    name: 'Spotify', desc: 'موسيقى وبودكاست', url: 'https://open.spotify.com',
+    icon: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11.1-1.2a.8.8 0 1 1-.3-1.6c4.8-1.1 9-.6 12.2 1.4.4.2.5.7.3 1.1zm1.2-2.7a1 1 0 0 1-1.4.3c-3.4-2.1-8.6-2.7-12.6-1.5a1 1 0 0 1-.6-1.9c4.6-1.4 10.3-.7 14.2 1.7.5.3.6.9.4 1.4zm.1-2.8C13.8 8.5 7 8.3 3.1 9.5a1.2 1.2 0 1 1-.7-2.3c4.5-1.4 12-1.1 16.8 1.7a1.2 1.2 0 1 1-1.3 2z"/>'
+  },
+  {
+    name: 'Reddit', desc: 'نقاشات ومجتمعات', url: 'https://www.reddit.com',
+    icon: '<path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-3 9.5a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm6 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm-6.1 2.2c1.1 1 5.1 1 6.2 0 .3-.3.8.2.5.5-1.5 1.4-5.7 1.4-7.2 0-.3-.3.2-.8.5-.5z"/>'
+  },
+  {
+    name: 'Epic Games', desc: 'الحساب والألعاب', url: 'https://www.epicgames.com',
+    icon: '<path d="M4 2h16v14l-8 6-8-6V2zm4 4v2h8V6H8zm0 4v2h6v-2H8zm0 4v2h8v-2H8z"/>'
+  }
 ];
-const grid=document.getElementById('apps');
-apps.forEach((a,i)=>{const b=document.createElement('button');b.className='app';b.type='button';b.innerHTML=`<span class="appTop"><span class="appIcon"><img src="https://www.google.com/s2/favicons?domain=${a.domain}&sz=64" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback" style="display:none">${a.fallback}</span></span><span class="appArrow">↗</span></span><span><span class="appName">${a.name}</span><small class="appDesc">${a.desc}</small></span>`;b.addEventListener('click',()=>openDialog(a));grid.appendChild(b)});
-let currentUrl='';
-function openDialog(a){currentUrl=a.url;document.getElementById('dialogTitle').textContent=a.name;document.getElementById('dialogDesc').textContent='أنت على وشك فتح '+a.name+'. استخدم زر × بالأعلى للرجوع إلى واجهة MAJD OS قبل فتح الموقع.';document.getElementById('appDialog').classList.add('show');document.getElementById('launchBtn').onclick=()=>{location.href=currentUrl}}
-function closeDialog(){document.getElementById('appDialog').classList.remove('show')}
-function showToast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
-function tick(){const d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}tick();setInterval(tick,1000);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
-</script></body></html>
+
+const grid = document.getElementById('apps');
+apps.forEach((a) => {
+  const b = document.createElement('button');
+  b.className = 'app';
+  b.type = 'button';
+  b.innerHTML =
+    '<span class="appTop">' +
+      '<span class="appIcon"><svg viewBox="0 0 24 24">' + a.icon + '</svg></span>' +
+      '<span class="appArrow">↗</span>' +
+    '</span>' +
+    '<span>' +
+      '<span class="appName">' + a.name + '</span>' +
+      '<small class="appDesc">' + a.desc + '</small>' +
+    '</span>';
+  b.addEventListener('click', () => openDialog(a));
+  grid.appendChild(b);
+});
+
+let currentUrl = '';
+function openDialog(a) {
+  currentUrl = a.url;
+  document.getElementById('dialogTitle').textContent = a.name;
+  document.getElementById('dialogDesc').textContent = 'أنت على وشك فتح ' + a.name + ' داخل متصفح PS5. يمكنك الرجوع لـ DEX OS في أي وقت عبر زر الرجوع.';
+  document.getElementById('appDialog').classList.add('show');
+  document.getElementById('launchBtn').onclick = function() {
+    window.location.href = currentUrl;
+  };
+  document.getElementById('launchBtn').focus();
+}
+
+function closeDialog() {
+  document.getElementById('appDialog').classList.remove('show');
+}
+
+function showToast(t) {
+  const e = document.getElementById('toast');
+  e.textContent = t;
+  e.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => e.classList.remove('show'), 2600);
+}
+
+// Search
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return showToast('اكتب كلمة للبحث أولاً');
+  window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+});
+
+// Clock
+function tick() {
+  const d = new Date();
+  document.getElementById('time').textContent = d.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+  document.getElementById('date').textContent = d.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+tick();
+setInterval(tick, 1000);
+
+// Network Status
+function updateNet() {
+  const online = navigator.onLine !== false;
+  document.getElementById('netDot').className = online ? 'live' : 'live off';
+  document.getElementById('netText').textContent = online ? 'SYSTEM ONLINE' : 'OFFLINE';
+}
+updateNet();
+window.addEventListener('online', updateNet);
+window.addEventListener('offline', updateNet);
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDialog();
+});
+</script>
+</body>
+</html>
